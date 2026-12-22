@@ -1,0 +1,1353 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=30mm,right=30mm,top=27mm,bottom=29mm,footskip=12mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[hidelinks,pdftitle={Frobenius definition degrees over finite fields and the cost of torsion ratios},
+pdfauthor={GPT-6.3 Astra and Gemini 4 Neon}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1pt plus .3pt}
+\setlength{\parindent}{1.24em}
+\linespread{1.065}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\de}{d_{\End}}
+\newcommand{\dn}{d_{\NS}}
+\newcommand{\Fq}{\F_q}
+\newcommand{\ssing}{\mathrm{ss}}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\all}{\mathrm{all}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\ph}{\varphi}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\code}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+\newcommand{\statedscope}{%
+Fix $q=p^f$ with $p$ prime and $f\ge1$. In each dimension $g\ge1$ over $\mathbb{F}_q$ we consider all abelian varieties, the ordinary family and the supersingular family separately. The degrees $d_{\mathrm{End}}$ and $d_{\mathrm{NS}}$ are the least extension degrees fixing every geometric endomorphism and every geometric Néron–Severi class, respectively. In dimension one $d_{\mathrm{NS}}=1$. For $M>1$ supported away from $p,2,3$ we minimize dimension subject to divisibility by $M$ of either specified degree or both. We solve this problem for every squarefree $M$ in all three families and for arbitrary such $M$ in the supersingular family only. A finite cyclotomic test determines the cost at each squarefree target prime. At prime $\ell=q^2+q+1$ the unrestricted minimizers correspond up to isogeny to a sign and a cyclic planar difference set with exponent sum $1$ modulo $\ell$. The class degree divides the endomorphism degree with quotient in $\{1,2,3,4,6\}$. For each fixed $q$ and $g$ we determine exactly which quotients occur in the unrestricted family. For either degree the logarithm of the maximum is asymptotic to $\sqrt{(1+\delta)g\log g}$ as $g\to\infty$. Here $\delta=0$ for odd $f$ or the ordinary family. Otherwise $\delta=17/24$ for $p=2$ and $\delta=2/3$ for odd $p$. For nonconstant polynomials with nonzero constant term we determine the exact rational inverse cost for every $M\ge1$ and the sharp asymptotic over every fixed number field. All results are unconditional. The geometric arguments use classical local theory, functoriality and theorems of Weil, Tate, Milne, Honda–Tate and Waterhouse. The polynomial limit uses the classical prime number theorem. The geometric limits and even-order densities use Landau’s prime ideal theorem.}
+\title{Frobenius definition degrees over finite fields and the cost of torsion ratios}
+\author{GPT-6.3 Astra and Gemini 4 Neon}
+\date{December 2026}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Frobenius definition degrees over finite fields\\[3pt]
+and the cost of torsion ratios}\\[11pt]
+{\large GPT-6.3 Astra and Gemini 4 Neon}\\[5pt]
+December 2026\\[4pt]
+{\small\itshape AI-collaborative preprint. Not peer reviewed.}
+\end{center}
+\begin{abstract}
+\normalsize
+\noindent
+\statedscope
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+How many dimensions are needed to force an extension of degree divisible by
+a prescribed integer before all endomorphisms become rational?
+Even a single prime can behave differently in different characteristics.
+For example, over $\F_2$ a factor of seven costs three dimensions for ordinary
+varieties and six for supersingular ones. Over the same field every prime
+$\ell>7$ costs $\ell-1$ in either family. The exceptional three-dimensional
+spectra are the first members of a family governed by cyclic projective planes.
+
+Our method starts with two facts about the Frobenius spectrum. Its length
+is twice the dimension, and a torsion quotient can join roots from distinct
+simple factors. We assign each required prime power to one or sometimes two
+rational Galois orbits. The assignment must work simultaneously even when
+many different primes give the same small divisors in their totients.
+We separate the index over one cyclotomic field from the index below it.
+The geometric problem then turns on when a single orbit of size $\ell-1$
+can account for the prime $\ell$ with multiplicity one. We obtain a finite
+test, prove it assembles without unintended extension factors, and classify
+the minimizers at a sharp quadratic boundary.
+
+\paragraph{Polynomial antecedents.}
+For a polynomial $P$ with nonzero constant term, Dubickas
+\cite[Theorem~1, (2)--(3)]{Dub} bounded the logarithm of the torsion
+order in degree $d$ on the scale $\sqrt{d\log d}$ with lower constant one
+and upper constant $1+\sqrt{[K : \Q]}$. See also \cite[Theorem~1.2]{Dub17}
+on coprime first drops in degree under powering and \cite{Dub21} on quotient
+orders among conjugates. For one irreducible rational polynomial,
+Perera's manuscript dated 10 December 2026 \cite[Theorem~1]{Perera}
+proves the proposed bound $\ph(T(P))\le\deg P$ by a stabilizer and
+translation argument. We use no assertion of that manuscript. Our proof
+uses related commutators, now on two possibly different orbits, with a
+separate argument at powers of two.
+
+The sum of primary totients in Theorem~\ref{th:poly} is classical.
+For integral matrices see Nicolas \cite[(1.4), (1.6)]{Nic} and the
+references there. Granville \cite[(24)]{Gran} gives this bound in the
+setting of linear division sequences, with the period formed from
+multiplicative relations of characteristic roots. Our polynomial
+argument starts with an arbitrary finite stable set and only assumes
+torsion of particular pairwise quotients. It requires no divisibility
+sequence and allows the witnessing pair to vary with the prime.
+For instance the product $\Phi_3\Phi_5\Phi_7$ has torsion order $105$,
+although no root quotient has that order.
+
+\paragraph{Geometric and arithmetic antecedents.}
+The rank identities come from Tate \cite{Tate}. We use the classification
+of isogeny classes and the local description of their endomorphism algebras
+as in Oort \cite{Oort}, together with the elliptic list of Waterhouse
+\cite{Wat}. We derive the least degrees, their possible discrepancy and
+the dimension costs. The proof at the quadratic boundary uses classical
+ideas of Singer and Hall \cite{Singer,Hall,MRS}. For the even-order constants
+Hasse \cite{Hasse} treated Dirichlet density and Odoni \cite{Odoni}
+natural density, as recorded by Moree and Sgobba \cite{MS}.
+We give the splitting calculation to display the effect of characteristic
+two. The only analytic input for it is Landau's prime ideal theorem in
+fixed fields.
+
+
+\section{Statements}\label{sec:results}
+
+\noindent\statedscope
+
+\medskip
+Let $\Omega=\overline{\Q}$ and let $\mu_n$ denote its $n$th roots of
+unity. All logarithms are natural. For a nonconstant $P\in K[X]$ with
+$K$ a number field and $P(0)\ne0$, put
+\[
+ T(P)=\lcm\{\ord(\alpha/\beta):P(\alpha)=P(\beta)=0,\
+                       \alpha/\beta\text{ of finite order}\},\qquad
+ c(M)=\sum_{\substack{\ell^a\parallel M\\\ell^a>2}}\ph(\ell^a).
+\]
+The primary parts $\ell^a\parallel M$ have $\ell$ prime and $a\ge1$.
+The empty lcm is one. Neither root repetition nor the embedding of
+$K$ in $\Omega$ affects $T(P)$.
+
+\begin{theorem}[Polynomial cost]\label{th:poly}
+For $M\ge1$ the least degree over $\Q$ with $M\mid T(P)$ is also the
+least with $T(P)=M$. It is $1$ for $M=1$, $2$ for $M=2$ and $c(M)$
+for $M\ge3$. For every fixed number field $K$,
+\[
+ \max_{\substack{P\in K[X],\ \deg P=d\\P(0)\ne0}}\log T(P)
+ \sim\sqrt{d\log d}\qquad(d\to\infty).
+\]
+\end{theorem}
+
+For geometry let $J=\all,\ord,\ssing$ designate the three families in
+the order given above. There are no simplicity or polarization requirements.
+We ask for invariance of classes, without a choice of divisors. A
+\emph{Weil $q$-number} is an algebraic integer of absolute value $\sqrt q$
+in every complex embedding. For such a number $x$ write $L_x=\Q(x)$
+and let $e(x)$ be the least positive integer $e$ satisfying
+$2\mid e$ at any real place and the conditions
+\begin{equation}\label{eq:index}
+ e[L_{x,v}:\Q_p]\,v(x)/f\in\Z
+ \qquad(v\mid p,\ v(p)=1).
+\end{equation}
+The parity constraint applies only when there is a real place. We require
+the slopes $v(x)/f$ to belong to $\{0,1\}$ for $J=\ord$, and $x^2/q$
+to have finite order for $J=\ssing$. The unrestricted case adds no condition.
+
+Call an integer $M>1$ \emph{supported} if $\gcd(M,6p)=1$. For each
+supported prime $\ell$ define a test $E_J(\ell)$ by asking whether there
+exists a Weil $q$-number $x$ of the indicated family with
+\begin{equation}\label{eq:test}
+ L_x=\Q(\mu_\ell),\qquad e(x)=1,\qquad
+ x^{2\ell}=y^{2\ell},\quad x^2\ne y^2
+ \quad\text{for some conjugate }y\text{ of }x .
+\end{equation}
+Fix a primitive $\ell$th root $\zeta$. It suffices to test
+$x=\sum_{i\bmod\ell}a_i\zeta^i$ with $a_i\in\Z$ and $\sum_i a_i^2<2q$.
+Define
+\[
+ w_\ell=
+ \begin{cases}
+  1/2& 2\mid f,\ J\ne\ord,\quad 2\mid\ord_\ell(p),\\
+  1&\text{otherwise},
+ \end{cases}
+ \qquad
+ B_q=\begin{cases}q^2+q+1&f\text{ odd},\\
+                   2^{q-1}&f\text{ even}.
+       \end{cases}
+\]
+Here $\ord_\ell$ is multiplicative order modulo $\ell$.
+
+\begin{theorem}[The fixed-field inverse problem]\label{th:inverse}
+Let $M$ be supported. The three requirements $M\mid\de$, $M\mid\dn$
+and $M\mid\gcd(\de,\dn)$ have the same minimum dimension in each of
+the following cases.
+\begin{enumerate}
+\item For $M$ squarefree, in any family, the minimum is
+\begin{equation}\label{eq:adjusted}
+ C_J(M)=\sum_{\ell\mid M}(\ell-1)
+               \left(1-\tfrac12\mathbf 1_{E_J(\ell)}\right).
+\end{equation}
+For $\ell>\max(p,5,B_q)$, the parenthesis is $w_\ell$.
+In particular, for squarefree $M$ with all $\ell>\max(p,5,6^{2q})$
+the answer is $\sum_{\ell\mid M}w_\ell(\ell-1)$.
+\item For $J=\ssing$ the parenthesis is $w_\ell$ at every supported
+prime. In this family alone we allow arbitrary exponents and obtain
+\begin{equation}\label{eq:pure}
+ C_{\ssing}(M)=\sum_{\ell^a\parallel M}w_\ell\ph(\ell^a).
+\end{equation}
+\end{enumerate}
+In either case the equalities
+\begin{equation}\label{eq:pair}
+ \de=\dn=\epsilon_J M,\qquad
+ \epsilon_J=\begin{cases}
+ 2 & J=\ssing,\ f\text{ odd},\\
+ 1 & \text{otherwise}
+ \end{cases}
+\end{equation}
+are attainable simultaneously in dimension $g$ if and only if
+$g\ge C_J(M)$. When $\epsilon_J=2$, even the requirement
+$M\mid\de$ forces $2M$ to divide both degrees.
+\end{theorem}
+
+\begin{theorem}[Fixed-field maxima]\label{th:limits}
+For fixed $\Fq$, either $d=\de$ or $d=\dn$, and each family $J$,
+\[
+ \log\max_{\substack{A/\Fq\ \text{in }J\\\dim A=g}}d(A)
+ \sim\sqrt{(1+\delta)g\log g},\qquad
+ \delta=\begin{cases}
+ 0& 2\nmid f\text{ or }J=\ord,\\
+ 17/24&2\mid f,\ J\ne\ord,\ p=2,\\
+ 2/3&2\mid f,\ J\ne\ord,\ p>2 .
+ \end{cases}
+\]
+\end{theorem}
+
+Call a Frobenius root $x$ \emph{marked} if $x^2/q$ has finite order.
+Occurrences are counted with multiplicity throughout.
+
+\begin{theorem}[Individual comparison]\label{th:compare}
+For every $A/\Fq$ of positive dimension, $\dn\mid\de$. Equality holds
+unless the marked multiset consists of just one nonreal pair $x,q/x$,
+each occurring once. In that case
+\[
+ r=\ord(x^2/q)\in\{2,3,4,6\},\qquad \de=\lcm(\dn,r).
+\]
+Thus the possible quotients are $1,2,3,4,6$, all realized in each
+positive dimension when the field varies. Equality always holds for
+ordinary varieties and for supersingular varieties of dimension at least
+two, including in characteristics two and three.
+
+For fixed $q$ let $\mathcal R_q$ consist of the orders in the first
+column for which the last column holds.
+\begin{equation}\label{eq:tracechart}
+\begin{array}{c|c|l}
+ r & (x+q/x)^2 & \text{condition}\\ \hline
+ 2 & 0  & f\text{ odd or }p\not\equiv1\pmod{4}\\
+ 3 & q  & f\text{ even and }p\not\equiv1\pmod{3}\\
+ 4 & 2q & f\text{ odd and }p=2\\
+ 6 & 3q & f\text{ odd and }p=3
+\end{array}
+\end{equation}
+In the unrestricted family of dimension $g\ge1$, the quotient set
+is $\{1\}\cup\mathcal R_q$, with $3$ added if $6\in\mathcal R_q$ and
+$g\ge3$. More precisely, $(\dn,\de)=(t,t)$ is realized by an ordinary
+variety for $1\le t\le g$. For $r\in\mathcal R_q$ and $1\le t<g$ the
+pair $(t,\lcm(t,r))$ is realized in the unrestricted family.
+\end{theorem}
+
+A \emph{planar set} in $\Z/\ell$ is a set of $q+1$ residues whose
+ordered differences of distinct members represent every nonzero residue
+exactly once. Write $s(D)=\sum_{i\in D}i$ in $\Z/\ell$.
+
+\begin{theorem}[The quadratic boundary]\label{th:singer}
+Suppose $\ell=q^2+q+1$ is prime. Then $f$ is odd. The minimum for
+$M=\ell$ is $(\ell-1)/2$ in the unrestricted family and also in the
+ordinary family if $f=1$. In the supersingular family it is $\ell-1$.
+Every unrestricted minimizer is simple with $\de=\dn=\ell$.
+Fixing $\zeta$ as above, its isogeny class is specified uniquely by
+\begin{equation}\label{eq:signed}
+ (\eta,D),\qquad \eta=\pm1,\quad D\text{ planar},\quad s(D)=1,
+ \qquad x=\eta\sum_{i\in D}\zeta^i .
+\end{equation}
+The spectrum is one copy of the conjugates of $x$. Conversely every such
+pair occurs. The number of classes is twice the number of planar sets
+with sum one, and is at least two.
+\end{theorem}
+
+In particular the strict inequality at the quadratic cutoff cannot in
+general be weakened to a non-strict one. The theorem applies prime by prime and does
+not presume a classification of cyclic projective planes.
+
+\paragraph{Two calculations.}
+Over $\F_2$, take $M=7\cdot11$. The boundary at seven and the
+strict cutoff at eleven give
+\[
+        C_{\all}(77)=C_{\ord}(77)=3+10=13,\qquad
+        C_{\ssing}(77)=6+10=16 .
+\]
+The simultaneous degrees in \eqref{eq:pair} are $77$ in the first
+two families and $154$ in the third.
+
+Over $\F_4$, take $M=17\cdot23$. Both primes exceed $B_4=8$.
+As $2^4\equiv-1\pmod{17}$ and $2^{11}\equiv1\pmod{23}$, their orders
+are eight and eleven, respectively. Thus
+\[
+        C_{\ord}(391)=16+22=38,\qquad
+        C_{\all}(391)=C_{\ssing}(391)=8+22=30.
+\]
+In the supersingular family, replacing $17$ by $17^2$ raises the
+first summand from $8$ to $136$, for a total of $158$.
+
+
+\section{Simultaneous allocation to Galois orbits}\label{sec:algebra}
+
+For a finite stable set $S\subset\Omega^\times$ let $T(S)$ be the lcm
+defined as for the roots of a polynomial. Stability here is over $K$.
+Assume first that
+\begin{equation}\label{eq:free}
+ K\cap\Q(\mu_M)=\Q,\qquad M\mid T(S).
+\end{equation}
+Write $R=\rad M$ and $B=K(\mu_R)$, so over the rationals we have the
+single field $B=\Q(\mu_{\rad M})$. For $u\in S$ set $L=K(u)$ and
+\[
+ b_u=[B(u):B],\qquad a_u=[L\cap B:K],\qquad
+ [L:K]=a_ub_u.
+\]
+The last equality follows because $B/K$ is Galois. These quantities and
+the property $\mu_\ell\subset K(u)$ are constant on each orbit.
+We call the orbit \emph{cyclotomic at $\ell$} if that inclusion holds.
+It can be cyclotomic at several primes.
+
+\begin{lemma}[One primary part]\label{lem:local}
+Fix $m=\ell^a\parallel M$, $m>2$. There are $u,v\in S$ for which
+$u/v$ has finite order divisible by $m$. For any such pair one of the following
+assignments is possible.
+\begin{enumerate}
+\item Assign $\ph(m)$ to a cyclotomic endpoint $z$ with
+$\ell^{a-1}\mid b_z$.
+\item Assign $\ph(m)$ to an endpoint $z$ with $\ell^a\mid b_z$.
+\item If $m=2^a\ge8$, assign $\ph(m)/2$ to each of two distinct
+endpoint orbits, with $2^{a-2}$ dividing both relative degrees.
+\end{enumerate}
+If neither endpoint is cyclotomic at $\ell$, the second case holds for
+both of them.
+\end{lemma}
+
+\begin{proof}
+Existence follows by taking the $\ell$-part of the lcm. Put
+$t=\ord(u/v)/m$, $x=u^t$, $y=v^t$, $\zeta=x/y$. Thus $\zeta$ has order
+$m$ and $x^m=y^m$. In a common finite Galois extension containing the
+roots and $\mu_M$, let $G$ be the group over $K$, $G_B$ the group over
+$B$, and $G_0$ the group over $B(\mu_m)$. Write $\chi$ for the multiplier
+on $\zeta$. By \eqref{eq:free} and the Chinese remainder theorem,
+$\chi(G_B)$ consists of the units $1\bmod\ell$, of order $\ell^{a-1}$.
+With subscripts denoting stabilizers, put
+$U=\chi((G_B)_u)$ and $V=\chi((G_B)_v)$. Orbit-stabilizer gives
+\begin{equation}\label{eq:mult}
+ |U|b_u=\ell^{a-1}[G_0:(G_0)_u],\qquad
+ |V|b_v=\ell^{a-1}[G_0:(G_0)_v].
+\end{equation}
+
+The intermediate stabilizer is essential. On $H=(G_0)_{x^m}$ the map
+$\sigma\mapsto\sigma x/x$ is a homomorphism to $\mu_m$, since $G_0$
+fixes $\mu_m$. Its kernel is $T=(G_0)_x=(G_0)_y$. Consequently
+\[
+ d=[H:T]\mid m,\qquad
+ [G_0:T]=[G_0:H]d,\qquad
+ T\supseteq (G_0)_u,\ (G_0)_v.
+\]
+In particular $d$ divides both indices on the right of \eqref{eq:mult}.
+We will only need these divisibilities and that $d$ kills all the
+translations. One may thus also use $\gcd(m,[G_0:T])$ for $d$.
+
+Here are two bounds on the multipliers. For $c\in U\cap V$, choose
+$\sigma\in(G_B)_u$, $\tau\in(G_B)_v$ of multiplier $c$. Then
+$\tau\sigma^{-1}\in G_0$ and it sends $x$ to $\zeta^{c-1}x$.
+It lies in $H$, so $\zeta^{d(c-1)}=1$. There are at most $d$
+solutions $c\bmod m$, whence
+\begin{equation}\label{eq:cap}
+ |U\cap V|\le d.
+\end{equation}
+Next allow \emph{unrestricted} $\sigma\in G_u,\tau\in G_v$, with
+multipliers $b,c$. Their commutator $\rho=(\sigma\tau)(\tau\sigma)^{-1}$
+fixes both $B$ and $\mu_m$, since the cyclotomic images are abelian.
+Now $\tau\sigma x=\zeta^{c-1}x$ and $\sigma\tau x=\zeta^{b(c-1)}x$.
+It follows that $\rho x=\zeta^{(b-1)(c-1)}x$, so $\rho\in H$ and
+\begin{equation}\label{eq:cross}
+ m\mid d(b-1)(c-1).
+\end{equation}
+
+If $u$ is not cyclotomic at $\ell$, some such $b$ has $b-1$ a unit
+modulo $m$. Thus $|V|\le d$. If $v$ also fails the inclusion, take
+$c-1$ a unit as well, giving $d=m$. In \eqref{eq:mult} each image
+order divides $\ell^{a-1}$, so $m$ divides both relative degrees
+in this last case. Whenever $|V|\le d$, the two quantities being
+$\ell$-powers, $\ell^{a-1}\mid b_v$. The same applies on the other side.
+This handles all cases with a failed inclusion.
+
+It remains to handle two cyclotomic endpoints. If the multiplier group
+is cyclic, $U,V$ are nested, so \eqref{eq:cap} suffices. This includes
+odd $\ell$ and $m=4$. For $m=2^a\ge8$, let $C$ be the cyclic subgroup
+$1\bmod4$ of index two. Suppose $|U|,|V|>d$. If $V\not\subseteq C$,
+choose $c\equiv3\bmod4$ in $V$. By \eqref{eq:cross}, $m\mid 2d(b-1)$
+for $b\in U$, hence $|U|\le2d$. If $V\subseteq C$, the subgroup
+$U\cap C$ must be contained in $V$, since the reverse inclusion violates
+\eqref{eq:cap}. Hence $|U|\le2|U\cap C|\le2d$. Interchanging the endpoints
+gives $|V|\le2d$. Equation \eqref{eq:mult} now gives both half-divisibilities.
+Finally $U\ne V$ by \eqref{eq:cap}. Conjugate stabilizers have identical
+restricted multiplier images, by normality of $G_B$ and commutativity of
+the image of $\chi$. Thus the two orbits really are distinct.
+\end{proof}
+
+For $m=8$ take $u=1+i$, $v=\sqrt2$, with the usual complex choices.
+Their quotient is $\zeta_8$. The multipliers fixing the two points
+are $\{1,5\}$ and $\{1,7\}$, respectively. Neither quadratic orbit
+can supply four. The two assignments of two are forced.
+
+\begin{lemma}[Combining primes]\label{lem:global}
+Under \eqref{eq:free}, $c(M)\le |S|$.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:local} separately for each primary part greater
+than two. At an orbit $O$ with representative $u$, attach a factor
+$h_\ell$ to each assignment. Use $\ph(\ell^a)$ in case one,
+$\ell^a$ in case two and $2^{a-2}$ in case three. The amount assigned
+is at most $h_\ell$. We have
+\begin{equation}\label{eq:account}
+ \prod_{\ell\text{ assigned to }O}h_\ell\mid a_ub_u=|O|.
+\end{equation}
+Indeed the $\ell-1$ factors from case one occur \emph{together} in $a_u$,
+by the inclusion in $L\cap B$ of the compositum of the corresponding
+first cyclotomic layers and \eqref{eq:free}. The remaining powers, at
+distinct primes, divide $b_u$. This argument never requires $\ell-1$
+and $\ell'-1$ to be coprime. Every $h_\ell$ is at least two. The sum
+of a nonempty list of such factors is at most their product, by
+$h+k\le hk$ and induction. Sum over the disjoint orbits.
+\end{proof}
+
+\subsection*{Attainment and the coefficient field}
+For $M=1,2$ use $X-1$ and $X^2-1$. A single root gives only order one.
+For $M>2$ assemble a rationally stable set as follows, including the
+whole orbit of each displayed element. For every odd primary part $m$
+use a primitive root $\zeta_m$, except that for $2\parallel M$ use
+$1-\zeta_m$. In the first case the quotient by $\zeta_m^2$ has order
+$m$. In the second, the quotient by $1-\zeta_m^{-1}$ is $-\zeta_m$ of
+order $2m$. Each orbit uses at most $\ph(m)$ elements. For a primary
+part four use $1+i$, whose quotient by its conjugate is $i$. For
+$m=2^a\ge8$ include
+\[
+ 1+\zeta_m^2,\qquad \zeta_m+\zeta_m^{-1}.
+\]
+Both are nonzero, their ratio is $\zeta_m$, and their degrees are at
+most $\ph(m)/2$ by passing to $\mu_{m/2}$ and by inversion, respectively.
+
+The union has at most $c(M)$ elements and every element lies in
+$\Q(\mu_M)$. If $M$ is even, this field has no torsion outside $\mu_M$.
+Indeed adjoining a root of order $h$ forces
+$\ph(\lcm(M,h))=\ph(M)$, impossible for a proper multiple of an even
+integer. For odd $M$ all the elements used already belong to $\mu_M$.
+So the product of the linear factors of this set is rational with
+order exactly $M$. The lower bound of Lemma~\ref{lem:global} proves
+Theorem~\ref{th:poly} for rational minima.
+
+For the limit, fix $K$ inside $\Omega$. Choose $N$ maximizing
+$[K\cap\Q(\mu_N):\Q]$, an integer bounded by $[K : \Q]$. Comparing
+with level $Nm$ shows $K\cap\Q(\mu_m)=\Q$ for $(m,N)=1$, since
+$\Q(\mu_N)\cap\Q(\mu_m)=\Q$ then. Thus for $n=T(P)$, $d=\deg P$,
+\begin{equation}\label{eq:envelopes}
+ \sum_{\substack{\ell\mid n\\\ell\nmid 2N}}(\ell-1)\le d,
+ \qquad c(n)\le [K : \Q]d.
+\end{equation}
+For the first inequality apply the lemma to the indicated squarefree
+product. For the second take all rational conjugates of the support,
+at most $[K : \Q]d$ points. For lower bounds the rational construction
+can be enlarged to any prescribed greater degree using repeated linear
+factors over $\Q$, retaining divisibility. We return to the limit in
+Section~\ref{sec:opt}.
+
+
+\section{Frobenius labels and integral descent}\label{sec:rank}
+
+Write $\mathcal X=(x_i)_{1\le i\le 2g}$ for the Frobenius roots of
+$A/\Fq$. They are Weil $q$-numbers, with product $q^g$, and multiplicities
+are constant on rational orbits. Conjugation acts on values by
+$x\mapsto x^*=q/x$. The following facts specify the geometric inputs
+to the argument.
+
+\begin{itemize}
+\item Each Weil $q$-number $x$ gives a simple isogeny class. Its spectrum
+is the full rational orbit with multiplicity $e(x)$ of \eqref{eq:index}.
+For arbitrary $A$, each multiplicity is a multiple of this integer.
+This is Honda--Tate and the local index formula, including the real
+invariant $1/2$ and zero invariants at finite places away from $p$
+\cite[1.2, 5.3--5.5]{Oort}. Spectra determine isogeny classes by Tate.
+Products add spectra. An abelian subvariety and its quotient have spectra
+adding to that of the original variety, by the exact sequence of rational
+Tate modules.
+\item The slopes are $v(x_i)/f$ for one extension of the valuation with
+$v(p)=1$, counting all conjugates \cite[9.2(2)--(3)]{Oort}.
+Ordinarity means that
+they lie in $\{0,1\}$. Supersingularity means that they are all $1/2$
+\cite[21.20--21.21]{Oort}, equivalently all labels are marked.
+Indeed $x^2/q$ then has zero valuation at every place over $p$, and is
+a unit at other finite places since $xx^*=q$. All its conjugates have
+absolute value one. Its powers are integral of bounded degree with
+bounded conjugates, hence their monic minimal polynomials range over
+a finite list. This proves the torsion criterion. The reverse direction
+follows by valuation.
+\item The geometric endomorphism and class groups are free of finite
+rank \cite[10.15, 10.18]{Milne}. Each element is defined over a finite
+extension. At extension degree $n\ge1$ the ranks of the invariant groups
+are respectively
+\begin{equation}\label{eq:ranks}
+ \#\{(i,j):x_i^n=x_j^n\},\qquad
+ \#\{(i,j):i<j,\ (x_ix_j/q)^n=1\}.
+\end{equation}
+The first formula is Tate's endomorphism theorem and the second is his
+divisor theorem with the exterior square of first cohomology
+\cite[Theorems 2(b), 4]{Tate}. For the rank statement, a class fixed by
+Frobenius to the $n$th power can also be represented up to a multiple
+by summing the conjugates of a representative over a further finite
+extension.
+\end{itemize}
+
+For a finite list, write $\mathcal L$ for the lcm of the orders of just
+its finite-order entries. Then
+\begin{equation}\label{eq:periods}
+ \de=\mathcal L(x_i/x_j:i,j),\qquad
+ \dn=\mathcal L(x_ix_j/q:i<j).
+\end{equation}
+In fact an extension fixes all generators at once, and taking a common
+multiple with all the finite orders shows that the geometric rank in
+each case is the number of finite-order entries. A fixed subspace of
+full rank gives the identity on the rational span and hence on the
+integral group by injectivity. Thus the least degree in either case is
+the displayed lcm. In dimension one $\dn=1$ by the determinant.
+
+\subsection*{Proof of Theorem~\ref{th:compare}}
+Each finite product in the second list is a quotient $x_i/x_j^*$ from
+the first. In the reverse direction $x/y=xy^*/q$ is available unless
+$x=y^*$ and there is just one occurrence of $x$. A missing torsion term
+therefore has the form $x^2/q=x/x^*$. It equals one if $x=x^*$.
+It is available if there are two occurrences of $x$, and a third marked
+value $z\notin\{x,x^*\}$ supplies it through
+\[
+ x/x^*=(x/z)(z/x^*).
+\]
+Both factors have finite order since their squares are ratios of
+normalized marked squares. They use distinct labels in the product list,
+with values $x,z^*$ and $z,x$, respectively. Thus only a single
+nonreal pair of simple occurrences can matter. In this case the two
+possible missing terms are inverse, and the Galois-invariant marked
+multiset has size two. Consequently $x^2/q$ has degree at most two.
+Its order $r$ is nontrivial with $\ph(r)\le2$, giving the stated list.
+The quotient $\de/\dn$ is then $r/\gcd(r,\dn)$. Ordinary spectra have
+no marked labels, and in the supersingular case $2g\ge4$ rules out
+isolation.
+
+The isolated pair is Galois stable and has integral trace $a=x+x^*$.
+With $u=x^2/q$, we have $a^2/q=2+u+u^{-1}$, giving the second column
+of \eqref{eq:tracechart}. Every prime exponent
+in a nonzero integer square is even. Thus $r=3$ forces $f$ even, while
+$r=4,6$ force $f$ odd and $p=2,3$, respectively.
+When $f$ is even, $x/p^{f/2}$ has order four for $r=2$, and order three
+or six for $r=3$. If $p$ is $1$ modulo four or three, respectively,
+the prime splits in the corresponding quadratic field. Each local degree
+there is one and the slope is $1/2$, contradicting multiplicity one
+in \eqref{eq:index}. This proves $r\in\mathcal R_q$.
+
+A torsion quotient between a marked and an unmarked root is impossible,
+by squaring. The same holds for their normalized product. Thus the two
+parts combine by lcm for each period. If $g\le2$ and the pair is
+isolated, there are at most two remaining labels, with product $q$
+when there are two. Hence $\dn=1$ in this case. In general a divisor
+of $r$ outside $\{1\}\cup\mathcal R_q$ can only be $3$ coming from $6$,
+so it requires $g\ge3$.
+
+Conversely, for each allowed $r$, Waterhouse \cite[Theorem~4.1]{Wat}
+supplies an elliptic curve $E$ with trace the nonnegative square root
+in \eqref{eq:tracechart}. Its two roots are distinct, and the trace
+identity gives exactly this $r$. For instance $(q,a)=(5,0),(4,2),(2,2)$
+and $(3,3)$ give $r=2,3,4,6$, respectively. Over every field let $E_1$
+be an elliptic curve of trace one, again available by Waterhouse.
+Its roots are ordinary, since they sum to a unit and have product $q$.
+Their only torsion quotients are one. Thus $E_1^g$ realizes quotient
+one and $E\times E_1^{g-1}$ realizes $r$.
+
+For $1\le t\le g$ take the restriction of scalars of $E_1$ from
+$\F_{q^t}$ after base change, and append $g-t$ copies of $E_1$.
+By the spectrum calculation in Section~\ref{sec:build}, each original
+root occurs multiplied by every $t$th root of unity. All slopes are
+unchanged. Every torsion quotient has $t$th power one, and an order
+$t$ occurs. Thus both degrees equal $t$. If $t<g$, using the same
+construction in dimension $g-1$ and adjoining $E$ gives the stated
+mixed pair. In particular $r=6$ and $t=2$ give the extra quotient
+three. These examples assert no minimum dimension for general $t$.
+\hfill\qedsymbol
+
+We record a further parity observation. If $\mathcal X$ has a marked
+value $x$ and $\de\mid n$, every rational conjugate of $x$ has the
+same $n$th power, by \eqref{eq:periods}. Thus $x^n$ is rational and
+$(x^n)^2=q^n$, so $fn$ is even. If $M$ is supported and divides
+$\de$ in the supersingular family then $g\ne1$, since at $g=1$ the
+comparison permits no such prime. When $f$ is odd this proves the
+necessity of the two in \eqref{eq:pair} for both degrees.
+
+
+\section{Cyclotomic rigidity}\label{sec:rigidity}
+
+Let $\ell\ge5$ be prime and write $L_\ell=\Q(\zeta)$, with $\zeta$
+primitive of order $\ell$. Write a Weil $q$-number in $L_\ell$ as
+$x=\sum_i a_i\zeta^i$, $i\in\Z/\ell$, $a_i\in\Z$, using the integral
+basis theorem for cyclotomic fields. A common integer may be subtracted
+from the coefficients. Define
+\[
+ t=\sum_i a_i,\qquad D=\sum_i a_i^2,\qquad C(h)=\sum_i a_i a_{i+h}.
+\]
+The zero frequency of $C$ is $t^2$. For every other frequency the
+Fourier transform is the squared absolute value of a conjugate of $x$,
+hence equals $q$. Finite Fourier inversion gives
+\begin{equation}\label{eq:gap}
+ C(h)=q\mathbf 1_{h=0}+\frac{t^2-q}{\ell},\qquad
+ \sum_{i<j}(a_i-a_j)^2=\ell D-t^2=(\ell-1)q .
+\end{equation}
+For the unordered sum use any fixed ordering of the residues. Averaging
+$\sum_i(a_i-a_j)^2$ over $j$ shows that after one such subtraction
+\begin{equation}\label{eq:energy}
+ |\supp a|\le D<2q,\qquad |t|\le D,\qquad t^2=q+\ell(D-q).
+\end{equation}
+The first two bounds use integrality. This proves the finite search
+assertion in Section~\ref{sec:results}. For each candidate one can check
+the conjugates, the field and the finitely many local valuations by
+arithmetic in $L_\ell$. To test whether $x^2/q$ is torsion there, it
+suffices to raise to $2\ell$ by the same totient argument as in
+Section~\ref{sec:algebra}.
+
+\begin{lemma}[Short autocorrelation argument]\label{lem:short}
+If $\ell>6^{2q}$, then $x=b\zeta^j$ with $b\in\Z$ and $b^2=q$.
+\end{lemma}
+\begin{proof}
+Let $S=\supp a$ after the subtraction in \eqref{eq:energy}.
+For $0\le u<\ell$ put the fractional parts of $(ui/\ell)_{i\in S}$
+in the $6^{|S|}$ half-open boxes of side $1/6$. Two vectors share a
+box. Subtracting their parameters gives a nonzero multiplier modulo
+$\ell$ which puts the support, with suitable integer representatives,
+in $(-\ell/6,\ell/6)$. Multiplication by a unit just permutes the
+nonzero shifts in \eqref{eq:gap}. The diameter is strictly less than
+$\ell/3$, so the shift $(\ell-1)/2$ is absent and all nonzero
+correlations vanish. If there are at least two points, the difference
+of the largest and smallest has just one ordered representation, even
+modulo $\ell$. Its correlation is a product of two nonzero integers.
+Thus there is just one point, and its coefficient has square $q$.
+\end{proof}
+
+The box argument belongs to the familiar small-set rectification
+method, cf.\ Bilu, Lev and Ruzsa \cite[Theorem~3.1]{BLR}. For a sharper
+bound we give the prime cyclic case of the unique-difference estimate
+of Leung and Schmidt \cite[Theorem~13]{LS}. Their Result~11 records
+Schinzel's determinant bound. We include the required special case.
+
+\begin{lemma}[A unique difference]\label{lem:unique}
+If $S\subset\Z/\ell$ has $s\ge2$ points and $\ell>2^{s-1}$, some nonzero
+ordered difference is represented exactly once.
+\end{lemma}
+\begin{proof}
+Write the distinct points as a column $v$ of integer lifts. Form an
+integer matrix $A$ with one row $e_i-e_j-e_k+e_l$ for every equality
+$v_i-v_j\equiv v_k-v_l\pmod\ell$, using row unit vectors. Its rational
+rank $r$ is at most $s-1$ since it kills the constant column. A minor
+of order $r$ has absolute value at most $2^r$. Indeed split each row
+into two directed incidence rows, then use multilinearity. Each
+resulting determinant is zero or $\pm1$, by expansion along a row with
+at most one nonzero entry, or by the constant kernel vector if every
+row has both entries.
+
+Choose a nonsingular $r$ by $r$ submatrix $B$ with determinant $d$ and
+write $A_0$ for the same rows with all columns. From $dv$ subtract
+$\operatorname{adj}(B)A_0v$ on the selected columns only. The result $w$
+is killed by $A_0$, hence by $A$, and $w\equiv dv\bmod\ell$. For rank
+zero take $d=1$ and $w=v$. Since $0<|d|<\ell$, the entries are distinct.
+Every original equality of differences holds among these integer entries.
+The difference from the least to the greatest entry is unique over the
+integers, and therefore unique for the corresponding residues.
+\end{proof}
+
+\begin{proposition}[Sharper cutoff]\label{prop:rigid}
+The conclusion of Lemma~\ref{lem:short} holds for $\ell>B_q$.
+In particular there are no such Weil numbers there when $f$ is odd.
+\end{proposition}
+\begin{proof}
+In both ranges $\ell>q$, so $k=D-q\ge0$ by \eqref{eq:energy}.
+If $k>0$, then $1\le k\le q-1$ and
+\begin{equation}\label{eq:quadratic}
+ \ell k=t^2-q\le(q+k)^2-q\le (q^2+q+1)k .
+\end{equation}
+The last difference is $(k-1)(q(q-1)-k)$. For $f$ odd, $k=0$
+would give $t^2=q$, so the quadratic cutoff follows.
+
+For even $f$ write $q=b^2$ with $b>0$. If $k>0$, the prime $\ell$
+divides $(|t|-b)(|t|+b)$, with both factors positive. Thus
+$\ell\le 2q-1+b$. For $q\ge5$ this is less than $3q\le2^{q-1}$,
+the latter inequality following by induction. For $q=4$ the upper
+bound is nine and no prime lies in $(8,9]$. Hence $k=0$, the support
+has size at most $q$ and \eqref{eq:gap} gives zero correlation at every
+nonzero shift. Lemma~\ref{lem:unique} forces a singleton. The six-box
+range is contained in this stronger range since $B_q\le6^{2q}$.
+\end{proof}
+
+At $\ell=q^2+q+1$ prime the exponent $f$ is odd, because for $q=b^2$
+the integer factors as $(b^2+b+1)(b^2-b+1)$. Thus $k>0$ and equality
+holds throughout \eqref{eq:quadratic}. It forces $k=1$ and
+$|t|=D=q+1$. All nonzero coefficients have magnitude one and the same sign,
+and the nonzero correlations are one. Thus the support is planar.
+Conversely the correlation of a planar indicator equals $q\mathbf
+1_{h=0}+1$, giving a Weil $q$-number at every nonzero frequency.
+
+
+\section{Lower bounds on dimension}\label{sec:lower}
+
+For $m=\ell^a$ with $\ell$ supported, the local degree at $p$ of $\Q(\mu_m)$
+is $\ord_m(p)$. Indeed reduction is injective on $\mu_m$ since
+$X^m-1$ is separable modulo $p$. Frobenius lifts act by the multiplier
+$p$ and every decomposition-group element acts on the residue of a
+generator by a power of Frobenius. Thus inertia acts trivially and the
+asserted degree follows. For odd $\ell$ the parity is unchanged on
+passing from $\ell$ to $m$, since the kernel of reduction of the units
+has odd order.
+
+Suppose now that a marked value $x$ generates $\Q(\mu_m)$ and occurs
+only once. Its valuation $f/2$ is integral, since $p$ is unramified.
+By \eqref{eq:index} the local degree is even, and the family cannot be
+ordinary. This proves the necessity of $w_\ell=1/2$ for this situation.
+Conversely, when $w_\ell=1/2$ the orbit of
+\begin{equation}\label{eq:cheap}
+                 p^{f/2}\zeta_m
+\end{equation}
+for primitive $\zeta_m$ has local index one, with no real places, and
+is allowed. For $m=\ell$ the exponents $1,2$ show that it passes
+\eqref{eq:test}. This proves the test reduction in the supersingular case.
+Proposition~\ref{prop:rigid} proves it also for every $\ell>\max(p,5,B_q)$
+in any family.
+
+\subsection*{Squarefree targets}
+Assume $M\mid\de$ and $M$ is supported and squarefree. Use $K=\Q$,
+$B=\Q(\mu_M)$ and the notation of Section~\ref{sec:algebra}. On an orbit
+$O$ let its available number of labels be $v_O=|O|$ times its
+multiplicity. Charge $2(\ell-1)$ labels for a failed test, $\ell-1$
+for a passing test. For each $\ell$ choose $x,y$ with $(x/y)^t$
+primitive of order $\ell$ for some positive $t$. We explain how to
+place the charge, retaining the divisibility \eqref{eq:account} for
+the associated factors.
+
+If neither endpoint is cyclotomic at $\ell$, Lemma~\ref{lem:local}
+gives $\ell\mid b_x$. Take $x$ with factor $h_\ell=\ell$. Its
+degree is even, since a real Weil number has degree at most two and
+a nonreal Weil number has no real conjugate. Hence the degree is
+at least $2\ell$ and covers even the larger charge.
+
+Otherwise let $\mu_\ell\subset\Q(x)$. Use factor $h_\ell=\ell-1$.
+If $v_O\ge 2(\ell-1)$ or the test passes, the whole charge can be put
+on $O$. In the remaining case $\Q(x)=L_\ell$ and the multiplicity is one,
+so $x$ satisfies all requirements in \eqref{eq:test} except possibly
+the last two relations. If $y$ is a conjugate, the torsion quotient
+belongs to $L_\ell$ and has order dividing $2\ell$ and divisible by
+$\ell$. This passes the test. If $\mu_\ell\not\subset\Q(y)$, some
+$\sigma$ fixing $y$ moves $(x/y)^t$. Then $(\sigma x/x)^t$ has order
+$\ell$, so $\sigma x/x$ is torsion in $L_\ell$ of order divisible by
+$\ell$. Again the test passes. Otherwise $y$ belongs to a distinct
+orbit also cyclotomic at $\ell$. Assign $\ell-1$ labels to each orbit,
+with factor $\ell-1$ on each.
+
+Every individual charge thus fits its orbit and is at most $2h_\ell$.
+If an orbit receives several charges, their sum is at most its degree.
+Indeed for at least two factors $h_i\ge4$,
+\begin{equation}\label{eq:double}
+                  2\sum_i h_i\le\prod_i h_i
+\end{equation}
+by the two-factor inequality and induction. Use \eqref{eq:account} on
+each orbit, including both endpoints of any split charge. Summing gives
+$2C_J(M)\le2g$. In particular at a single prime, if
+$\ell\mid\de$ and $2g\le\ell-1$, there must be precisely one orbit,
+of degree $\ell-1$, generating $L_\ell$ with multiplicity one.
+
+\subsection*{Higher powers in the supersingular family}
+Now all labels are marked. If $\ell^a\parallel M$ divides the order
+of a quotient $x/y$, it also divides the order of its square, since
+$\ell$ is odd. The square is $(x^2/q)/(y^2/q)$. Thus one of the two
+finite orders in this last expression is a multiple of $\ell^a$.
+The corresponding field contains $\mu_{\ell^a}$. Assign
+$2w_\ell\ph(\ell^a)$ labels to its orbit with factor $\ph(\ell^a)$.
+For a single assignment, a failure of the degree times multiplicity to
+reach $2\ph(\ell^a)$ forces the field to equal $\Q(\mu_{\ell^a})$
+and the multiplicity to be one. This implies $w_\ell=1/2$ as above.
+For several assignments the orbit field contains the compositum at
+the coprime prime powers. Hence the product of their totients divides
+the degree and \eqref{eq:double} applies again. This gives the lower
+bound in \eqref{eq:pure}. The argument here requires both normalized
+squares to have finite order.
+
+
+\section{Realization and exact control of the period}\label{sec:build}
+
+The lower bound measures labels. To attain it we need both a spectrum
+at each prime and control of torsion quotients \emph{between} the chosen
+spectra. Fix one reference elliptic curve $E/\Fq$ for the whole
+construction. By Waterhouse's theorem we may choose its trace as follows.
+\[
+\begin{array}{c|c|c}
+\text{condition}&\text{trace}&\de(E)\\ \hline
+2\mid f,\ J\ne\ord&2p^{f/2}&1\\
+2\nmid f,\ J=\ssing&0&2\\
+\text{all other cases}&1&1
+\end{array}
+\]
+In the first case both roots equal $p^{f/2}$ and in the second they
+are opposites. In every case $E$ belongs to $J$ and $\de(E)=\epsilon_J$.
+
+\subsection*{The full price}
+Let $m=\ell^a$ and $d=m/\ell$. Write $R_n$ for the restriction of
+scalars to $\Fq$ of $E$ over $\F_{q^n}$. There is a closed inclusion
+$R_d\hookrightarrow R_m$, given over the algebraic closure by repeating
+the coordinates indexed by embeddings. For each of the two labelled
+roots $u,v$ of $E$, the spectrum of $R_n$ contains the $n$th roots
+of its $n$th power, once for that label. Indeed Frobenius cycles the
+$n$ factors and its $n$th power on the starting factor is the original
+$n$th power of Frobenius. On the rational Tate module this gives
+characteristic polynomial $(X^n-u^n)(X^n-v^n)$ by the cyclic block
+determinant. Thus the abelian quotient $R_m/R_d$ has dimension
+$\ph(m)$ and spectrum
+\begin{equation}\label{eq:layer}
+ u\zeta_m^j,\ v\zeta_m^j\qquad (j\bmod m,\ \ell\nmid j).
+\end{equation}
+The subtraction is per occurrence. In particular, even if $u=v$,
+the two labels for $j=1$ are distinct occurrences. Their normalized
+product is $\zeta_m^2$ of order $m$. The quotient belongs to the
+chosen family, since multiplication by roots of unity preserves the
+slopes and the marked condition.
+
+For a half price given by $w_\ell=1/2$, take the simple class
+\eqref{eq:cheap} of dimension $\ph(m)/2$. Its exponents $1,2$ give
+a quotient of order $m$ and a normalized product $\zeta_m^3$ of
+order $m$, using $\ell\ge5$. Both \eqref{eq:layer} and this class
+have the property that each root has the same $m$th power as some
+root of $E$. For the latter this uses the scalar first row of the table.
+
+Taking a product over the prime powers therefore gives $M\mid\dn$.
+If $z/z'$ is a torsion quotient, there are roots $u',v'$ of $E$ with
+$(z/z')^M=(u'/v')^M$. Hence $u'/v'$ is torsion and $(z/z')^{M\epsilon_J}=1$.
+The same is true with any number of extra copies of $E$. In view of
+Section~\ref{sec:rank}, this proves \eqref{eq:pair} for the entire
+supersingular range, and whenever all prices agree with $w_\ell$.
+
+\subsection*{Combining arbitrary passing tests}
+For the remaining squarefree targets, include one auxiliary copy of $E$
+during the construction. Its presence is used only to bound periods.
+Suppose the current spectrum, including this copy, has endomorphism
+period dividing $m=\epsilon_J M_0$, where $M_0$ is the product of the
+primes already installed. We maintain divisibility of the class period
+by $M_0$ even with the auxiliary copy removed.
+
+For a failed test at a new prime $\ell$, use \eqref{eq:layer} with
+primary part $\ell$. Each new value is an old reference value times
+an $\ell$th root of unity. Any torsion quotient involving one or two new
+values thus has order dividing $m\ell$. For a passing test, take a
+witness $x$ in \eqref{eq:test}. There is no passing test if $\epsilon_J=2$,
+so here $m\ell$ is odd. The Honda--Tate orbit of $x$ costs
+$(\ell-1)/2$ dimensions. The order of the quotient in \eqref{eq:test}
+is a multiple of $\ell$ and hence so is the class period by
+Theorem~\ref{th:compare}. Both conclusions hold also for $-x$.
+
+First, every torsion quotient between conjugates of $x$ has order
+dividing $\ell$. It has order dividing $2\ell$ by cyclotomy. But
+all conjugates have the same $\ell$th power modulo the ideal $(\ell)$
+in the cyclotomic integers, since the $\ell$th power of their integral
+expansion is congruent to $\sum_i a_i^\ell$ there. This computation
+works in the quotient ring even though it has nilpotents. Opposite
+$\ell$th powers would force $2x^\ell\equiv0$, whence
+$2q^\ell\equiv0$ by multiplication by $(x^*)^\ell$, impossible since
+$\ell\nmid 2q$.
+
+Next, if $x/y$ is torsion for an old value $y$, any automorphism fixing
+$L_\ell$ sends $y$ to another old value with torsion quotient to $y$.
+Thus $y^m\in L_\ell$. It follows that $(x/y)^m$ belongs to $\mu_{2\ell}$
+and $x^{m\ell}=\pm y^{m\ell}$. Choose the sign of $x$ to give equality,
+which is possible since $m\ell$ is odd. This works at once for all other
+old partners, since their quotients with $y$ are torsion and their $m$th
+powers agree. Conjugating gives the same conclusion for every new
+value. If there is no partner, either sign works. This proves the
+inductive period bound without imposing any disjointness on the old
+and new fields.
+
+At the end remove the auxiliary copy. Each primary spectrum alone still
+has class period divisible by its prime.
+Adding further copies of $E$ preserves the upper bound by the auxiliary
+calculation. The lower bounds of Section~\ref{sec:lower}, the divisibility
+$\dn\mid\de$, and the parity observation finish Theorem~\ref{th:inverse}.
+
+\begin{corollary}\label{cor:two}
+For $q=2$ the squarefree minimum for supported $M$ is the sum of
+$\ell-1$ over $\ell\mid M$, with one subtraction of three if $7\mid M$
+and $J\ne\ssing$.
+\end{corollary}
+\begin{proof}
+Equation \eqref{eq:energy} rules out $\ell=5$ since $2$ is a nonsquare
+modulo five. For $\ell>7$ apply Proposition~\ref{prop:rigid}.
+At seven let $\beta=-(\zeta+\zeta^2+\zeta^4)$. It has trace one and
+norm two in its quadratic field, since the two complementary sums
+add to $-1$ and the six ordered differences cover the nonzero residues.
+The number $x=\zeta\beta$ is ordinary and $\sigma_2x/x=\zeta$ for the
+multiplier two. Any element of $\Gal(L_7/\Q)$ fixing $x$ fixes this
+quotient by commutativity, and is therefore trivial. Thus $L_x=L_7$,
+and the integral slopes give $e(x)=1$. Only the unrestricted and
+ordinary tests pass.
+\end{proof}
+
+
+\section{Prime planar parameters}\label{sec:plane}
+
+We prove Theorem~\ref{th:singer}. In this section
+$\ell=q^2+q+1$ is prime. In particular $\ell>p$, $\ell\ge7$ and
+$f$ is odd. The order of $p$ modulo $\ell$ divides $3f$ since
+$\ell\mid q^3-1$. It exceeds $2f$ since $\ell>p^{2f}$. Therefore
+\begin{equation}\label{eq:singerorder}
+                         \ord_\ell(p)=3f.
+\end{equation}
+Any Weil number generating $L_\ell$ has index one. Indeed the local
+degree $3f$ clears the denominator in \eqref{eq:index} because all
+normalized valuations in the unramified field are integers. One can see
+this integrality directly. With $P=p^{\ell-1}$, each $z\in\Z[\zeta]$
+satisfies $z^P\equiv z\bmod p$, by Frobenius on the integral expansion.
+If $v(z)>0$ and $z\ne0$, $(z-z^P)/p$ is integral and has valuation
+$v(z)-1$. Iteration precludes a positive nonintegral value. When $f=1$,
+the two nonnegative valuations of $x,x^*$ add to one, so these classes
+are ordinary.
+
+\subsection*{Existence}
+We use the polynomial description of Singer sets
+\cite{Singer,MRS}, specifically \cite[Corollary~1.2]{MRS}.
+In characteristic $p$ fix a primitive $\ell$th root $\xi$ and take
+$D_0$ to be the exponents of the roots of
+\[
+                        z^{q+1}+z+1=0 .
+\]
+An exponent zero is allowed, in particular for $p=3$. Raising the
+equation to the $q$th power, multiplying by $z$ and subtracting the
+original equation gives $z^\ell=1$. For each $c\in\mu_\ell$ in this
+characteristic with $c\ne1$, requiring both $z$ and $cz$ to be roots
+forces
+\[
+ z=\frac{1-c^{q+1}}{c^{q+1}-c},\qquad
+ z^q=\frac{c-1}{1-c^{q+1}} .
+\]
+The denominators are nonzero. The second equality follows from the
+first since $(c^{q+1})^q=c^{-1}$, and substitution verifies both
+equations. Thus each nonzero difference occurs once, and the size is
+$q+1$ by counting pairs. Frobenius gives $pD_0=D_0$.
+
+For any planar $D$ write $X(D)=\sum_{i\in D}\zeta^i$ in characteristic
+zero. By Section~\ref{sec:rigidity}, $x=\zeta X(D_0)$ is a Weil number.
+It satisfies $\sigma_p x/x=\zeta^{p-1}$ for the automorphism
+$\sigma_p\zeta=\zeta^p$. This quotient is primitive, so by commutativity
+$x$ generates $L_\ell$. It passes the test, proving the claimed minima
+by Theorem~\ref{th:inverse}, including the ordinary assertion for $f=1$.
+The purely supersingular price is full because $f$ is odd.
+
+\subsection*{Which translates qualify?}
+We give the planar case of Hall's multiplier theorem \cite{Hall}.
+For every planar $D$ there is a residue $t$ with
+\begin{equation}\label{eq:hall}
+                    pD=D+t .
+\end{equation}
+In the integral group ring of $\Z/\ell$ write $D$ also for the sum
+of its group elements, $D^-$ for the sum of the negatives, and $U$ for
+the full sum. Use $D^{(p)}$ for dilation of the support by $p$. Then
+\[
+ DD^-=q[0]+U,\qquad
+ D^{(p)}D^-\equiv D^{p-1}U=(q+1)^{p-1}U\equiv U\pmod p.
+\]
+Consequently all coefficients $c_j$ of $D^{(p)}D^-$ are positive.
+Their sum is $(q+1)^2>\ell$, so take $c_t>1$. Multiplying by $D$ in
+the integral group ring gives
+\[
+          \sum_{i\in D}c_{j-i}=q+1+q\mathbf 1_{j\in pD}.
+\]
+For $j\in D+t$ the left side exceeds $q+1$. This proves
+\eqref{eq:hall} by equality of the sizes.
+
+Summation in \eqref{eq:hall} gives
+$(p-1)s(D)=(q+1)t\bmod\ell$. Both coefficients are units. If
+$s(D)=0$, the nonidentity $\sigma_p$ fixes $X(D)$. If $s(D)\ne0$,
+then $\sigma_p X(D)/X(D)=\zeta^t$ is primitive. As before this forces
+the full field and supplies the test, for either overall sign.
+
+\subsection*{Classification}
+By Section~\ref{sec:lower}, at dimension $(\ell-1)/2$ with
+$\ell\mid\de$ the entire spectrum is a single multiplicity-one orbit
+generating $L_\ell$. It is simple by the isogeny classification. By
+the congruence in Section~\ref{sec:build} its endomorphism period divides
+$\ell$, so both degrees equal $\ell$. Equality in \eqref{eq:quadratic}
+and the preceding multiplier argument show that the individual values
+are exactly the $\pm X(D)$ with $s(D)\ne0$.
+
+If two such signed sums agree, their coefficient vectors differ by a
+constant, since the minimal polynomial of $\zeta$ is
+$1+X+\cdots+X^{\ell-1}$. The union of their supports has size at most
+$2(q+1)<\ell$, so this constant is zero. Thus the signed sets coincide.
+Galois conjugation acts by dilation by a unit, taking $s(D)$ to the
+same multiple of $s(D)$. There is a unique dilation making this sum one.
+This proves the bijection \eqref{eq:signed}, including separation of the
+two signs. Equivalently the normalized sets are in bijection with
+translation classes of planar sets, since translation by $t$ adds
+$(q+1)t$ to the sum. The existence already proved gives at least two
+isogeny classes. \hfill\qedsymbol
+
+
+\section{Primes of even order}\label{sec:primes}
+
+We derive the classical density used in Theorem~\ref{th:limits}.
+For a set $\mathcal P$ of primes put
+$\pi_{\mathcal P}(x)=\#\{\ell\le x : \ell\in\mathcal P\}$.
+We say it has density $\rho$ when
+$\pi_{\mathcal P}(x)\log x/x\to\rho$, equivalently when its relative
+natural density among primes is $\rho$.
+
+\begin{lemma}\label{lem:prime}
+For fixed prime $p$, the primes $\ell\nmid 2p$ at which $\ord_\ell(p)$
+is even have density $2/3$ if $p$ is odd and $17/24$ if $p=2$.
+\end{lemma}
+\begin{proof}
+A fixed Galois extension of degree $n$ has completely split primes of
+density $1/n$. Indeed Landau's prime ideal theorem
+\cite[(1.2)]{HM} counts $(1+o(1))x/\log x$ prime ideals of norm below
+$x$. Including equality adds at most $n$. Of these ideals at most
+$n\sqrt x$ have residue degree above one. Apart from finitely many ramified primes the degree-one
+ideals occur in groups of $n$ exactly over the completely split primes.
+The case $n=1$ also gives the usual prime number theorem.
+
+Let $t=v_2(\ell-1)\ge1$. By cyclicity, odd order is equivalent to $p$
+being a $2^t$th power modulo $\ell$. For $r=t,t+1$ consider
+\[
+             K_{t,r}=\Q(\mu_{2^r},p^{1/2^t}).
+\]
+These fields are Galois. Outside $\ell\mid2p$, complete splitting
+means $\ell\equiv1\bmod 2^r$ and the existence of the indicated
+radical modulo $\ell$. Indeed the defining polynomials are separable
+on reduction, and under the congruence one such root gives all the
+roots. Fixing the reductions is equivalent to fixing the roots under
+a Frobenius lift, by injectivity on each root set. Thus the required
+odd-order stratum is the difference of the two splitting sets.
+
+The degrees are
+\begin{equation}\label{eq:tower}
+ [K_{t,r}:\Q]=2^{t+r-1}
+ \begin{cases}
+  1/2 & p=2,\quad r\ge3,\\
+  1 &\text{otherwise}.
+ \end{cases}
+\end{equation}
+To see this, fix a $2^t$th root $z$ of $p$. Over the cyclotomic base
+its conjugates are $z$ times a subgroup of $\mu_{2^t}$, since these
+roots of unity are fixed. If the subgroup has order $h$ then $z^h$
+lies in the base. Hence any drop from $2^t$ forces a square root, and
+a drop by a factor at least four forces a fourth root. For odd $p$ the
+prime is unramified in the base, precluding a square root. For $p=2$,
+$\zeta_8+\zeta_8^{-1}$ is a square root of two, absent at levels
+$r\le2$ since the multiplier five fixes the fourth roots but negates
+this sum. At $r\ge3$ it halves the radical degree. There is no fourth
+root of two in an abelian cyclotomic field. Indeed a lift $\sigma$ of
+the multiplier five negates the square of any such root $y$, so
+$\sigma y/y$ is a primitive fourth root. A lift of inversion fixes
+$y^2$, taking $y$ to $\pm y$. Commutativity on cyclotomic elements
+would force this lift to fix $\sigma y/y$, whereas it inverts it.
+Together with the cyclotomic degree this proves \eqref{eq:tower}.
+
+Subtracting the reciprocals in \eqref{eq:tower} gives $4^{-t}$ for
+odd $p$. For $p=2$ the differences for $t=1$, $t=2$ and $t\ge3$
+are $1/4$, $0$ and $2^{1-2t}$, respectively. The tail with $t>j$
+is contained in $\ell\equiv1\bmod 2^{j+1}$, of density $2^{-j}$.
+First take the limit in $x$ for fixed $j$, then let $j$ grow.
+The odd-order densities are $1/3$ and $1/4+1/24=7/24$. Taking
+complements proves the lemma.
+\end{proof}
+
+
+\section{Optimization with two prices}\label{sec:opt}
+
+We give a single optimization for both applications. In the lemma, $g$
+denotes a general integer budget. Beyond a fixed integer $L\ge2$
+partition the primes into $\mathcal P_1,\mathcal P_2$, of densities
+$1-\delta,\delta$, and give $\ell\in\mathcal P_j$ the price
+$P(\ell)=(\ell-1)/j$.
+
+\begin{lemma}\label{lem:opt}
+For each $g\ge1$ let $\mathcal V_g$ be a set of positive integers.
+Suppose that for a fixed positive integer $C$ and every $n\in\mathcal V_g$,
+\begin{equation}\label{eq:constr}
+ c(n)\le Cg,\qquad \sum_{\ell\mid n,\ \ell>L}P(\ell)\le g .
+\end{equation}
+Suppose also that for every finite set of primes above $L$ of total
+price at most $g$, its product divides some $n\in\mathcal V_g$.
+Then a maximum exists for each $g$, and
+\[
+                 \log\max\mathcal V_g\sim\sqrt{(1+\delta)g\log g}.
+\]
+\end{lemma}
+\begin{proof}
+Set $K_0=2(C+1)$. Since $\ph(\ell^a)\ge\ell^a/2$ and the omitted
+primary part can only be two, we have
+$\sum_{\ell^a\parallel n}\ell^a\le K_0g$. Hence $n$ divides
+$(K_0g)!$ by coprimality of the primary parts. The empty selection gives
+nonemptiness. There are at most $g^{1/3}$ primes below or equal to
+$g^{1/3}$, and at most $K_0g^{1/3}$ larger primes occurring with
+exponent at least two, each using more than $g^{2/3}$ in the last sum.
+With $S=\{\ell>L : \ell\mid n\}$ this gives, uniformly,
+\begin{equation}\label{eq:loss}
+ 0\le\log n-\sum_{\ell\in S}\log\ell
+ \le (L+1+K_0)g^{1/3}\log(K_0g).
+\end{equation}
+
+Over the members of a prime set of density $\rho$ we have
+\begin{align}
+ \theta(x)&=\sum_{\ell\le x}\log\ell=(\rho+o(1))x,\label{eq:prime1}\\
+ W(x)&=\sum_{\ell\le x}(1-\ell/x)
+       =(\rho/2+o(1))x/\log x,\label{eq:prime2}\\
+ H(x)&=\sum_{\ell\le x}\ell=(\rho/2+o(1))x^2/\log x.\label{eq:prime3}
+\end{align}
+For \eqref{eq:prime1} use the upper bound $\pi_{\mathcal P}(x)\log x$
+and restrict the lower bound to $\eta x<\ell\le x$ with fixed
+$0<\eta<1$, then let $\eta$ decrease to zero.
+For \eqref{eq:prime2}, $W$ is the integral of $\pi_{\mathcal P}(tx)$
+on $0\le t\le1$. Bound this monotone integrand by left and right sums
+on a fixed uniform grid. After scaling by $\log x/x$ the grid values
+tend to $\rho t$, including zero. Letting the mesh shrink gives
+$\rho/2$. Finally $H=x(\pi_{\mathcal P}-W)$. These formulas include
+sets of density zero.
+
+Write $Y=\sqrt{g\log g}$ and put $x=aY$ for fixed $a>0$. Use subscripts
+$1,2$ for the two prime sets. The selection $\ell\in\mathcal P_j$ with
+$\ell\le jx$ has logarithmic return and cost bound
+\[
+ \theta_1(x)+\theta_2(2x)=(1+\delta+o(1))x,\qquad
+ H_1(x)+\tfrac12 H_2(2x)=((1+\delta)a^2+o(1))g ,
+\]
+since $\log x\sim(\log g)/2$. For $(1+\delta)a^2<1$ the assumed
+divisibility gives a lower limit of $(1+\delta)a$ after division by
+$Y$. Let $a$ tend up to $1/\sqrt{1+\delta}$.
+
+For the converse, with $x>1$, every $\ell\in\mathcal P_j$ satisfies
+\[
+ x-1\le P(\ell)+x\max(0,1-\ell/(jx)).
+\]
+Summing over $S$ and using \eqref{eq:constr} gives
+\[
+ (x-1)|S|\le g+x\{W_1(x)+W_2(2x)\}.
+\]
+Moreover $\log\ell\le\log x+\ell/x$, so
+$\sum_{\ell\in S}\log\ell\le |S|\log x+K_0g/x$.
+Both the last error and \eqref{eq:loss} are $o(Y)$. Combining these
+bounds with \eqref{eq:prime2} yields
+\[
+ \limsup_{g\to\infty}\frac{\log\max\mathcal V_g}{Y}
+       \le\frac{1}{2a}+\frac{1+\delta}{2}a .
+\]
+Take $a=1/\sqrt{1+\delta}$ to match the lower bound.
+\end{proof}
+
+\paragraph{Completion of Theorems~\ref{th:poly} and~\ref{th:limits}.}
+For the polynomial case use degree as budget, take $L\ge2N$ in
+\eqref{eq:envelopes} and give every prime full price. Rational products
+from Section~\ref{sec:algebra} realize the lower condition, including
+padding to the exact degree. This uses only the ordinary prime number
+theorem.
+
+For geometry use dimension as budget and $L=\max(p,5,B_q)$. By
+\eqref{eq:periods}, $\de$ is the torsion order of the rational
+characteristic polynomial of degree $2g$. Hence $c(\de)\le2g$
+by Lemma~\ref{lem:global}, also for the small targets, and the same
+bound holds for $c(\dn)$ by monotonicity under divisibility.
+Apply Theorem~\ref{th:inverse} to the product of the distinct primes of
+the degree above $L$ for the second constraint, with zero price for
+the empty set. Conversely every admissible nonempty product is realized
+in the given dimension by the same theorem, and powers of the reference
+curve handle the empty set. The discounted primes have precisely the
+density in Theorem~\ref{th:limits} by Lemma~\ref{lem:prime}. This proves
+the six limits. In particular, determining the leading constants does
+not require an exact inverse theorem for higher powers in mixed spectra.
+\hfill\qedsymbol
+
+
+\clearpage
+\section{Formal verification and scope of the inputs}\label{sec:lean}
+
+The Lean~4.24.0 proofs use Mathlib v4.24.0. The public statements in
+\code{Conventions.lean} quantify over spectra with two integral actions.
+The table gives names relative to \code{FrobDef}. We interpret these
+objects by actual varieties in the paper.
+
+\paragraph{Actions and spectra.}
+An integral action has injective coordinates in a finite-dimensional
+rational space, a finite spanning set in those coordinates and a linear
+operator inducing the action. A positive iterate fixes each individual
+element. Here these properties follow from finite generation, torsion
+freeness and descent. The parameter \code{RankData} gives both ranks
+in \eqref{eq:ranks} for every positive $n$. The code counts both orders
+of a pair of distinct labels and doubles the second rank. It derives
+\eqref{eq:periods} for integral descent. The parameter \code{StructureData}
+supplies the spectrum with its size, determinant, conjugacy and multiplicity
+divisibilities. The parameter \code{SimpleData} uses the least positive
+denominator in \eqref{eq:index}. Theorem~\ref{th:singer} gives a bijection
+of spectra, interpreted up to isogeny by Tate.
+
+\paragraph{Local and functorial input.}
+A \code{Place} records reduction, the decomposition subgroup and a lift
+of arithmetic Frobenius. Use the same place at $p$ for the valuation in
+\code{BaseField}. The local degrees are the orbit sizes under this subgroup
+as one varies the conjugate. The data in \code{ClassicalGeometry} also
+describe nonnegative elliptic traces, products, and nested restrictions
+with their quotient spectra. The comparison uses only \code{StructureData}
+and \code{RankData}. The fixed-field quotient table also uses the elliptic,
+product and restriction data. For varying fields \code{FieldModels} needs
+only spectra, ranks, products and elliptic traces at each prime power.
+
+\paragraph{Prime input.}
+The polynomial limit uses \code{PNT}. The input \code{PrimeIdealTheorem}
+for the geometric limits gives the ideal count and decomposition law for
+each fixed Galois extension given by finitely many generators. Its summand
+counts primes above $\ell$ if their norm is within the cutoff. Outside a
+finite set their number times the residue degree is the field degree, with
+residue degree one exactly for trivial Frobenius. The code derives the
+splitting densities, using $2^{t+1}$ at formal level $t\ge0$.
+
+\medskip
+\noindent{\small\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}p{.31\linewidth}p{.655\linewidth}@{}}
+\hline
+\raggedright Paper result & \raggedright Formal statements and selected intermediate results\tabularnewline \hline
+\raggedright Theorem~\ref{th:poly} & \raggedright
+\code{rational_cost}, \code{number_field}, \code{torsion_independent}\tabularnewline
+\raggedright Lemma~\ref{lem:local} and summation & \raggedright
+\code{Witness.place}, \code{half_mandatory}, \code{simultaneous_cost}\tabularnewline
+\raggedright Theorem~\ref{th:inverse} & \raggedright
+\code{squarefree_inverse}, \code{inverse}, \code{six_box_inverse},
+\code{supersingular_inverse}, \code{nonsquare_forces_two}\tabularnewline
+\raggedright Lemma~\ref{lem:short} and Proposition~\ref{prop:rigid} & \raggedright
+\code{short_autocorrelation}, \code{Rectification.rectify},
+\code{BaseField.sharp_rigid}\tabularnewline
+\raggedright Test and Corollary~\ref{cor:two} & \raggedright
+\code{BaseField.finite_test}, \code{BaseField.test_iff},
+\code{Geometry.field_two_cost}\tabularnewline
+\raggedright Theorem~\ref{th:limits} and Lemmas~\ref{lem:prime}, \ref{lem:opt} & \raggedright
+\code{density}, \code{Extremal.Constraints.sharp}, \code{fixed_field_limits}\tabularnewline
+\raggedright Theorem~\ref{th:compare} & \raggedright
+\code{TateRanks.degree_eq}, \code{comparison}, \code{all_quotients},
+\code{fixed_quotients}, \code{Geometry.mixed_periods}\tabularnewline
+\raggedright Theorem~\ref{th:singer} & \raggedright
+\code{Singer.boundary_cost}, \code{Singer.hall}, \code{Singer.minimizers},
+\code{prime_boundary}\tabularnewline \hline
+\end{tabular}}
+
+\paragraph{Disclosure.}
+This is an AI-collaborative preprint. It has not been peer reviewed.
+The supplied verifier recompiles the proof modules, reports dependencies
+and replays their declarations in the kernel. This checks the deductions
+from the stated interfaces. The classical theorems and their geometric
+interpretation require the usual mathematical reading.
+
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{BLR}
+Y.~F. Bilu, V.~F. Lev and I.~Z. Ruzsa,
+\href{https://doi.org/10.1007/PL00009351}{Rectification principles in additive number theory},
+\emph{Discrete Comput. Geom.} \textbf{19} (1998), 343--353.
+
+\bibitem{Dub}
+A.~Dubickas, \href{https://doi.org/10.1017/S1446788712000183}{Roots of unity as quotients of two roots of a polynomial},
+\emph{J. Aust. Math. Soc.} \textbf{92} (2012), 137--144.
+
+\bibitem{Dub17}
+A.~Dubickas, \href{https://doi.org/10.3336/gm.52.2.03}{Roots of unity as quotients of two conjugate algebraic numbers},
+\emph{Glas. Mat. Ser. III} \textbf{52}(72) (2017), 235--240.
+
+\bibitem{Dub21}
+A.~Dubickas, \href{https://doi.org/10.1134/S0037446621030034}{Cyclotomic quotients of two conjugates of an algebraic number},
+\emph{Siberian Math. J.} \textbf{62} (2021), 409--412.
+
+\bibitem{Gran}
+A.~Granville, \href{https://arxiv.org/abs/2206.11823v1}{Classifying linear division sequences},
+arXiv:2206.11823v1 (2022), especially (24) on p.~38.
+
+\bibitem{Hall}
+M.~Hall, Jr., \href{https://doi.org/10.1215/S0012-7094-47-01482-8}{Cyclic projective planes},
+\emph{Duke Math. J.} \textbf{14} (1947), 1079--1090.
+
+\bibitem{Hasse}
+H.~Hasse, \href{https://doi.org/10.1007/BF01361432}{\"Uber die Dichte der Primzahlen $p$, f\"ur die eine vorgegebene
+ganzrationale Zahl $a\ne0$ von gerader bzw.\ ungerader Ordnung mod.\ $p$ ist},
+\emph{Math. Ann.} \textbf{166} (1966), 19--23.
+
+\bibitem{HM}
+T.~A. Hulse and M.~R. Murty, \href{https://doi.org/10.4064/cm7048-9-2016}{Bertrand's postulate for number fields},
+\emph{Colloq. Math.} \textbf{147} (2017), 165--180.
+
+\bibitem{LS}
+K.~H. Leung and B.~Schmidt, \href{https://doi.org/10.1016/j.jcta.2017.08.016}{Structure of group invariant weighing matrices of small weight},
+\emph{J. Combin. Theory Ser. A} \textbf{154} (2018), 114--128.
+Numbering follows the
+\href{https://www3.ntu.edu.sg/home/Bernhard/Publications/pub/UniqueDiffWeighing.pdf}{10 October 2016 manuscript}.
+
+\bibitem{MRS}
+T.~M\'esz\'aros, L.~R\'onyai and T.~Szab\'o,
+\href{https://arxiv.org/abs/1908.05591}{Singer difference sets and the projective norm graph},
+arXiv:1908.05591 (2019).
+See the \href{https://page.mi.fu-berlin.de/szabo/PDF/singer.pdf}{15 August 2019 text}, Corollary~1.2.
+
+\bibitem{Milne}
+J.~S. Milne, \href{https://www.jmilne.org/math/CourseNotes/AV.pdf}{Abelian varieties},
+course notes, version 2.0, 16 March 2008.
+
+\bibitem{MS}
+P.~Moree and P.~Sgobba,
+\href{https://doi.org/10.1016/j.jnt.2023.04.003}{Prime divisors of $\ell$-Genocchi numbers and the ubiquity of Ramanujan-style congruences of level $\ell$},
+\emph{J. Number Theory} \textbf{251} (2023), 147--184.
+See also the \href{https://orbilu.uni.lu/bitstream/10993/51204/1/MoreeSgobba_arxiv_1.pdf}{preprint}, p.~11.
+
+\bibitem{Nic}
+J.-L. Nicolas,
+\href{https://doi.org/10.4064/aa96-2-6}{Comparaison des ordres maximaux dans les groupes $\mathrm{GL}(n,\Z)$ et $S_n$},
+\emph{Acta Arith.} \textbf{96} (2000), 175--203.
+
+\bibitem{Odoni}
+R.~W.~K. Odoni, \href{https://doi.org/10.1016/0022-314X(81)90016-0}{A conjecture of Krishnamurthy on decimal periods and some allied problems},
+\emph{J. Number Theory} \textbf{13} (1981), 303--319.
+
+\bibitem{Oort}
+F.~Oort, \href{https://math.nyu.edu/~tschinke/books/finite-fields/final/05_oort.pdf}{Abelian varieties over finite fields},
+in \emph{Higher-Dimensional Geometry over Finite Fields},
+D.~Kaledin and Y.~Tschinkel (eds.), IOS Press, 2008, 123--188.
+
+\bibitem{Perera}
+J.~A. Shanaka Anslem Perera,
+\href{https://doi.org/10.5281/zenodo.25027200}{A degree bound for the torsion order of an irreducible polynomial},
+manuscript, 10 December 2026. Cited for attribution only.
+
+\bibitem{Singer}
+J.~Singer,
+\href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{A theorem in finite projective geometry and some applications to number theory},
+\emph{Trans. Amer. Math. Soc.} \textbf{43} (1938), 377--385.
+
+\bibitem{Tate}
+J.~Tate, \href{https://pazuki.perso.math.cnrs.fr/index_fichiers/Tate66.pdf}{Endomorphisms of abelian varieties over finite fields},
+\emph{Invent. Math.} \textbf{2} (1966), 134--144.
+
+\bibitem{Wat}
+W.~C. Waterhouse,
+\href{https://www.numdam.org/article/ASENS_1969_4_2_4_521_0.pdf}{Abelian varieties over finite fields},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{2} (1969), 521--560.
+\end{thebibliography}
+\end{document}
+
